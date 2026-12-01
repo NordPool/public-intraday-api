@@ -44,15 +44,6 @@ public class ConfigurationRow {
      * 
      */
     private Map<String, String> companyUsers;
-    /**
-     * Market configuration
-     * <p>
-     * Map of market type (currently "XBID" and "Local") to the tick size and lot size of that market type.
-     * Keys are present only for market types in which the user has portfolios, so the map may be partial or empty.
-     * The property may also be absent (null), e.g. when connected to an older server version.
-     * See https://developers.nordpoolgroup.com/reference/configuration#market-types for the mapping of marketId to market type.
-     * 
-     */
     @Nullable
     private Map<String, MarketConfiguration> marketConfiguration;
 
@@ -183,25 +174,10 @@ public class ConfigurationRow {
         return this;
     }
 
-    /**
-     * Market configuration
-     * <p>
-     * Map of market type (currently "XBID" and "Local") to the tick size and lot size of that market type.
-     * Keys are present only for market types in which the user has portfolios, so the map may be partial or empty.
-     * The property may also be absent (null), e.g. when connected to an older server version.
-     * See https://developers.nordpoolgroup.com/reference/configuration#market-types for the mapping of marketId to market type.
-     * 
-     */
     public Map<String, MarketConfiguration> getMarketConfiguration() {
         return marketConfiguration;
     }
 
-    /**
-     * Market configuration
-     * <p>
-     * Map of market type (currently "XBID" and "Local") to the tick size and lot size of that market type.
-     * 
-     */
     public void setMarketConfiguration(Map<String, MarketConfiguration> marketConfiguration) {
         this.marketConfiguration = marketConfiguration;
     }
