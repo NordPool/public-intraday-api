@@ -13,6 +13,7 @@ import com.nordpool.id.publicapi.v1.portfolio.Portfolio;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.jspecify.annotations.Nullable;
 
 
 /**
@@ -43,6 +44,8 @@ public class ConfigurationRow {
      * 
      */
     private Map<String, String> companyUsers;
+    @Nullable
+    private Map<String, MarketConfiguration> marketConfiguration;
 
     /**
      * No args constructor for use in serialization
@@ -64,6 +67,23 @@ public class ConfigurationRow {
         this.throttlingLimit = throttlingLimit;
         this.portfolios = portfolios;
         this.companyUsers = companyUsers;
+    }
+
+    /**
+     * 
+     * @param companyUsers
+     * @param portfolios
+     * @param userUUID
+     * @param throttlingLimit
+     * @param marketConfiguration
+     */
+    public ConfigurationRow(java.lang.String userUUID, List<Long> throttlingLimit, List<Portfolio> portfolios, Map<String, String> companyUsers, Map<String, MarketConfiguration> marketConfiguration) {
+        super();
+        this.userUUID = userUUID;
+        this.throttlingLimit = throttlingLimit;
+        this.portfolios = portfolios;
+        this.companyUsers = companyUsers;
+        this.marketConfiguration = marketConfiguration;
     }
 
     public java.lang.String getUserUUID() {
@@ -154,14 +174,27 @@ public class ConfigurationRow {
         return this;
     }
 
+    public Map<String, MarketConfiguration> getMarketConfiguration() {
+        return marketConfiguration;
+    }
+
+    public void setMarketConfiguration(Map<String, MarketConfiguration> marketConfiguration) {
+        this.marketConfiguration = marketConfiguration;
+    }
+
+    public ConfigurationRow withMarketConfiguration(Map<String, MarketConfiguration> marketConfiguration) {
+        this.marketConfiguration = marketConfiguration;
+        return this;
+    }
+
     @Override
     public java.lang.String toString() {
-        return new ToStringBuilder(this).append("userUUID", userUUID).append("throttlingLimit", throttlingLimit).append("portfolios", portfolios).append("companyUsers", companyUsers).toString();
+        return new ToStringBuilder(this).append("userUUID", userUUID).append("throttlingLimit", throttlingLimit).append("portfolios", portfolios).append("companyUsers", companyUsers).append("marketConfiguration", marketConfiguration).toString();
     }
 
     @Override
     public int hashCode() {
-        return new HashCodeBuilder().append(portfolios).append(userUUID).append(companyUsers).append(throttlingLimit).toHashCode();
+        return new HashCodeBuilder().append(portfolios).append(userUUID).append(companyUsers).append(throttlingLimit).append(marketConfiguration).toHashCode();
     }
 
     @Override
@@ -173,7 +206,7 @@ public class ConfigurationRow {
             return false;
         }
         ConfigurationRow rhs = ((ConfigurationRow) other);
-        return new EqualsBuilder().append(portfolios, rhs.portfolios).append(userUUID, rhs.userUUID).append(companyUsers, rhs.companyUsers).append(throttlingLimit, rhs.throttlingLimit).isEquals();
+        return new EqualsBuilder().append(portfolios, rhs.portfolios).append(userUUID, rhs.userUUID).append(companyUsers, rhs.companyUsers).append(throttlingLimit, rhs.throttlingLimit).append(marketConfiguration, rhs.marketConfiguration).isEquals();
     }
 
 }
